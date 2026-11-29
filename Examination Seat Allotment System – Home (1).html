@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examination Seat Allotment System</title>
+<style>
+:root{
+  --bg:#f5f7fb;--surface:#ffffff;--text:#16202e;--muted:#5b6778;--accent:#2f5bea;--accent-soft:#e6ecff;--border:#dde3ee;--hero1:#2f5bea;--hero2:#6b3fd4;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0f1520;--surface:#182030;--text:#e8edf6;--muted:#9aa7bb;--accent:#7b9bff;--accent-soft:#222c46;--border:#2a3550;--hero1:#1d3a9e;--hero2:#4a2a96}
+}
+:root[data-theme="dark"]{--bg:#0f1520;--surface:#182030;--text:#e8edf6;--muted:#9aa7bb;--accent:#7b9bff;--accent-soft:#222c46;--border:#2a3550;--hero1:#1d3a9e;--hero2:#4a2a96}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:56px 0 64px;text-align:center}
+.badge{display:inline-block;background:rgba(255,255,255,.18);padding:4px 14px;border-radius:999px;font-size:.85rem;letter-spacing:.04em}
+.hero h1{margin:16px 0 10px;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2}
+.hero p{margin:0 auto;max-width:560px;opacity:.92}
+section{padding:36px 0 4px}
+h2{font-size:1.3rem;margin:0 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.member{display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:1.1rem}
+.member b{display:block;font-size:1.1rem}
+.member span{color:var(--muted);font-size:.92rem}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:0 auto}
+.seat{border-radius:8px;padding:10px 4px;text-align:center;font-size:.8rem;font-weight:600;border:1px solid var(--border)}
+.s1{background:var(--accent-soft);color:var(--accent)}
+.s2{background:var(--surface);color:var(--text)}
+.note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:12px}
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+footer{margin-top:40px;padding:22px 0;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">A C LANGUAGE PROJECT</span>
+    <h1>Examination Seat Allotment System</h1>
+    <p>Automatic, fair and malpractice-resistant seating for examination halls, built entirely in C.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Project Team</h2>
+    <div class="grid">
+      <div class="card member">
+        <div class="avatar">KR</div>
+        <div><b>Kalava Rohith</b><span>Scholar No: 26U010097</span></div>
+      </div>
+      <div class="card member">
+        <div class="avatar">SK</div>
+        <div><b>Sagar Kalla</b><span>Scholar No: 26U010101</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Key Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Student registration</h3><p>Store roll number, name, branch and subject code for every candidate.</p></div>
+      <div class="card"><h3>Room management</h3><p>Define examination rooms with custom rows and columns.</p></div>
+      <div class="card"><h3>Smart allotment</h3><p>No two students with the same subject sit side by side or front and back.</p></div>
+      <div class="card"><h3>Hall ticket lookup</h3><p>Search any roll number to see its room, row and column.</p></div>
+      <div class="card"><h3>Seating plan export</h3><p>Print-ready room-wise plan saved to a text file.</p></div>
+      <div class="card"><h3>File storage</h3><p>All data is saved to disk and reloaded on the next run.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sample Seating Pattern</h2>
+    <div class="card">
+      <div class="seats" aria-label="Sample room with alternating subjects">
+        <div class="seat s1">101<br>CS101</div><div class="seat s2">102<br>MA102</div><div class="seat s1">103<br>CS101</div><div class="seat s2">104<br>MA102</div><div class="seat s1">105<br>CS101</div>
+        <div class="seat s2">106<br>MA102</div><div class="seat s1">107<br>CS101</div><div class="seat s2">108<br>MA102</div><div class="seat s1">109<br>CS101</div><div class="seat s2">110<br>MA102</div>
+        <div class="seat s1">111<br>CS101</div><div class="seat s2">112<br>MA102</div><div class="seat s1">113<br>CS101</div><div class="seat s2">114<br>MA102</div><div class="seat s1">115<br>CS101</div>
+      </div>
+      <p class="note">Illustration: neighbouring seats always carry different subjects.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step"><b>Add candidates and rooms</b><br><span style="color:var(--muted)">Enter student details and the layout of each hall.</span></div>
+      <div class="step"><b>Run auto-allotment</b><br><span style="color:var(--muted)">The program places students seat by seat, avoiding same-subject neighbours.</span></div>
+      <div class="step"><b>View, search and export</b><br><span style="color:var(--muted)">Check room charts, look up hall tickets and export the plan.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Developed by Kalava Rohith (26U010097) &amp; Sagar Kalla (26U010101)</div>
+</footer>
+</body>
+</html>
