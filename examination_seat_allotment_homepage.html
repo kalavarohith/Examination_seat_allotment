@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>Examination Seat Allotment System</title>
+<style>
+:root {
+  --bg: #f4f7fc; --surface: #fff; --text: #172033; --muted: #64748b;
+  --primary: #3157d5; --primary-dark: #203da7; --border: #e2e8f0;
+  --soft: #edf2ff; --green: #15803d; --green-soft: #eaf8ef;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+.wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+header { color: white; background: linear-gradient(130deg, #172554, #3157d5 65%, #6846c8); padding: 22px 0 76px; }
+nav { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.brand { font-weight:750; letter-spacing:.02em; }
+nav a { color:#e8edff; text-decoration:none; margin-left:22px; font-size:.94rem; }
+nav a:hover { text-decoration:underline; }
+.hero { text-align:center; padding:66px 0 0; }
+.eyebrow { display:inline-block; padding:6px 14px; border:1px solid #ffffff55; border-radius:99px; background:#ffffff18; font-size:.78rem; letter-spacing:.12em; font-weight:700; }
+h1 { font-size:clamp(2rem, 5vw, 3.35rem); line-height:1.13; margin:18px auto 14px; max-width:850px; }
+.hero p { color:#e3eaff; max-width:680px; margin:0 auto; font-size:1.06rem; }
+main { padding-bottom:48px; }
+.section { margin-top:42px; }
+.section-head { margin-bottom:18px; }
+.section-head h2 { margin:0 0 5px; font-size:1.55rem; }
+.section-head p { margin:0; color:var(--muted); }
+.panel { background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:0 8px 28px #1e293b0a; }
+.team-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; }
+.member { padding:23px; display:flex; align-items:center; gap:16px; }
+.avatar { width:58px; height:58px; flex:0 0 58px; display:grid; place-items:center; border-radius:17px; color:var(--primary); background:var(--soft); font-weight:800; font-size:1.15rem; }
+.member h3 { margin:0 0 4px; font-size:1.12rem; }
+.member p { margin:0; color:var(--muted); font-size:.94rem; }
+.scholar { color:var(--primary-dark); font-weight:650; }
+.features { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+.feature { padding:20px; }
+.feature-icon { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:var(--soft); color:var(--primary); font-size:1.15rem; margin-bottom:12px; }
+.feature h3 { margin:0 0 6px; font-size:1.02rem; }
+.feature p { margin:0; color:var(--muted); font-size:.93rem; }
+.steps { display:grid; gap:12px; }
+.step { padding:17px 20px; display:flex; align-items:flex-start; gap:14px; }
+.step-num { width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center; color:white; background:var(--primary); border-radius:50%; font-weight:750; }
+.step h3 { margin:0 0 3px; font-size:1rem; }
+.step p { margin:0; color:var(--muted); font-size:.93rem; }
+.sample { padding:22px; }
+.seats { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:9px; max-width:570px; margin:auto; }
+.seat { border:1px solid #d9e2ff; border-radius:10px; padding:10px 4px; text-align:center; background:var(--soft); color:var(--primary-dark); font-weight:750; font-size:.85rem; }
+.seat.alt { background:#f1f5f9; border-color:#e2e8f0; color:#475569; }
+.seat small { display:block; font-size:.7rem; font-weight:550; }
+.note { text-align:center; color:var(--muted); font-size:.88rem; margin:14px 0 0; }
+footer { border-top:1px solid var(--border); color:var(--muted); text-align:center; padding:25px 0; font-size:.9rem; }
+@media (max-width:700px) {
+  nav { align-items:flex-start; flex-direction:column; }
+  nav a { margin:0 16px 0 0; }
+  .hero { padding-top:48px; }
+  .team-grid, .features { grid-template-columns:1fr; }
+  .member { padding:19px; }
+}
+@media (max-width:390px) { .wrap { width:min(100% - 28px, 1080px); } .seats { gap:5px; } .seat { font-size:.72rem; padding:8px 2px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <div class="brand">EXAM SEAT ALLOTMENT</div>
+      <div>
+        <a href="#team">Project Team</a>
+        <a href="#features">Features</a>
+        <a href="#process">How It Works</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <span class="eyebrow">C LANGUAGE PROJECT</span>
+      <h1>Examination Seat Allotment System</h1>
+      <p>A simple system designed to register candidates, manage examination rooms and allot seats while reducing same-subject neighbouring placements.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section" id="team">
+    <div class="section-head">
+      <h2>Project Team</h2>
+      <p>Project developed by the following candidates.</p>
+    </div>
+    <div class="team-grid">
+      <article class="panel member">
+        <div class="avatar" aria-hidden="true">KR</div>
+        <div>
+          <h3>Kalava Rohith</h3>
+          <p>Scholar Number: <span class="scholar">26U010097</span></p>
+        </div>
+      </article>
+      <article class="panel member">
+        <div class="avatar" aria-hidden="true">SK</div>
+        <div>
+          <h3>Sagar Kalla</h3>
+          <p>Scholar Number: <span class="scholar">26U010101</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <h2>Project Features</h2>
+      <p>Core functions provided by the C program.</p>
+    </div>
+    <div class="features">
+      <article class="panel feature"><div class="feature-icon">♙</div><h3>Candidate Registration</h3><p>Register each candidate with roll number, name, branch and subject code.</p></article>
+      <article class="panel feature"><div class="feature-icon">▦</div><h3>Examination Room Setup</h3><p>Define rooms by entering the number of rows and columns.</p></article>
+      <article class="panel feature"><div class="feature-icon">✓</div><h3>Automatic Seat Allotment</h3><p>Assign available seats while attempting to separate candidates taking the same subject.</p></article>
+      <article class="panel feature"><div class="feature-icon">⌕</div><h3>Hall Ticket Search</h3><p>Search by roll number to view candidate details and allotted seat information.</p></article>
+      <article class="panel feature"><div class="feature-icon">▤</div><h3>Seating Plan</h3><p>Display room-wise seating arrangements and export the plan to a text file.</p></article>
+      <article class="panel feature"><div class="feature-icon">▣</div><h3>Data Storage</h3><p>Save candidate and room information so it can be loaded when the program runs again.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Sample Seating Pattern</h2>
+      <p>Illustration of candidates from different subjects arranged across a room.</p>
+    </div>
+    <div class="panel sample">
+      <div class="seats" aria-label="Illustrative seating arrangement">
+        <div class="seat">101<small>CS101</small></div><div class="seat alt">102<small>MA102</small></div><div class="seat">103<small>CS101</small></div><div class="seat alt">104<small>MA102</small></div><div class="seat">105<small>CS101</small></div>
+        <div class="seat alt">106<small>MA102</small></div><div class="seat">107<small>CS101</small></div><div class="seat alt">108<small>MA102</small></div><div class="seat">109<small>CS101</small></div><div class="seat alt">110<small>MA102</small></div>
+        <div class="seat">111<small>CS101</small></div><div class="seat alt">112<small>MA102</small></div><div class="seat">113<small>CS101</small></div><div class="seat alt">114<small>MA102</small></div><div class="seat">115<small>CS101</small></div>
+      </div>
+      <p class="note">Illustrative sample only; actual seating depends on registered candidates and room capacity.</p>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="section-head">
+      <h2>How the System Works</h2>
+      <p>A straightforward workflow from registration to seating plan.</p>
+    </div>
+    <div class="steps">
+      <article class="panel step"><div class="step-num">1</div><div><h3>Register Candidates and Rooms</h3><p>Enter candidate information and configure examination hall dimensions.</p></div></article>
+      <article class="panel step"><div class="step-num">2</div><div><h3>Run Automatic Allotment</h3><p>The program assigns candidates to available seats and tries to avoid same-subject neighbours.</p></div></article>
+      <article class="panel step"><div class="step-num">3</div><div><h3>View, Search and Export</h3><p>Display room-wise seating, search for a candidate by roll number and export the seating plan.</p></div></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Examination Seat Allotment System · C Language Project<br>Developed by Kalava Rohith (26U010097) and Sagar Kalla (26U010101)</div>
+</footer>
+</body>
+</html>
